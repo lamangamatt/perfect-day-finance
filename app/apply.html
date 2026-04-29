@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply - Perfect Day Wedding Financing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <img src="logo.png" alt="Perfect Day" class="nav-logo">
+                <span>Perfect Day</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <span style="color: #666;">Need help? (801) 555-0123</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="apply-page">
+        <div class="apply-container">
+            <div class="apply-header">
+                <h1>Start Your Application</h1>
+                <p>Takes about 15 minutes. No impact to your credit score.</p>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-bar">
+                <div class="progress-step">
+                    <div class="step-circle active" id="step1-circle">1</div>
+                </div>
+                <div class="step-line" id="line1"></div>
+                <div class="progress-step">
+                    <div class="step-circle" id="step2-circle">2</div>
+                </div>
+                <div class="step-line" id="line2"></div>
+                <div class="progress-step">
+                    <div class="step-circle" id="step3-circle">3</div>
+                </div>
+                <div class="step-line" id="line3"></div>
+                <div class="progress-step">
+                    <div class="step-circle" id="step4-circle">4</div>
+                </div>
+                <div class="step-line" id="line4"></div>
+                <div class="progress-step">
+                    <div class="step-circle" id="step5-circle">5</div>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <!-- Step 1: Loan Details -->
+                <div class="form-section active" id="step1">
+                    <h2>💒 Tell Us About Your Wedding</h2>
+                    
+                    <div class="form-group">
+                        <label for="loanAmount">How much do you need?</label>
+                        <select id="loanAmount" required>
+                            <option value="">Select amount...</option>
+                            <option value="10000">$10,000</option>
+                            <option value="15000">$15,000</option>
+                            <option value="20000">$20,000</option>
+                            <option value="25000">$25,000</option>
+                            <option value="30000" selected>$30,000</option>
+                            <option value="35000">$35,000</option>
+                            <option value="40000">$40,000</option>
+                            <option value="45000">$45,000</option>
+                            <option value="50000">$50,000</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weddingDate">Wedding Date</label>
+                        <input type="date" id="weddingDate" required>
+                        <p class="helper">Must be within the next 18 months</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="venue">Wedding Venue (if known)</label>
+                        <input type="text" id="venue" placeholder="e.g., The Grand Ballroom, Salt Lake City">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="howHeard">How did you hear about us?</label>
+                        <select id="howHeard">
+                            <option value="">Select...</option>
+                            <option value="wedding-planner">Wedding Planner</option>
+                            <option value="venue">Venue Recommendation</option>
+                            <option value="search">Online Search</option>
+                            <option value="social">Social Media</option>
+                            <option value="friend">Friend or Family</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="button" class="btn btn-primary" onclick="nextStep(1)">Continue →</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Couple Information -->
+                <div class="form-section" id="step2">
+                    <h2>💑 About You & Your Partner</h2>
+                    
+                    <h3 style="color: var(--primary); font-size: 1.1rem; margin-bottom: 20px;">Partner 1 (Primary Borrower)</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="p1FirstName">First Name</label>
+                            <input type="text" id="p1FirstName" placeholder="Sarah" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="p1LastName">Last Name</label>
+                            <input type="text" id="p1LastName" placeholder="Johnson" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="p1Email">Email</label>
+                            <input type="email" id="p1Email" placeholder="sarah@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="p1Phone">Phone</label>
+                            <input type="tel" id="p1Phone" placeholder="(801) 555-1234" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="p1DOB">Date of Birth</label>
+                            <input type="date" id="p1DOB" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="p1SSN">Last 4 of SSN</label>
+                            <input type="text" id="p1SSN" placeholder="1234" maxlength="4" required>
+                            <p class="helper">For identity verification only</p>
+                        </div>
+                    </div>
+
+                    <hr style="margin: 30px 0; border: none; border-top: 1px solid #e0e0e0;">
+
+                    <h3 style="color: var(--primary); font-size: 1.1rem; margin-bottom: 20px;">Partner 2</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="p2FirstName">First Name</label>
+                            <input type="text" id="p2FirstName" placeholder="Michael" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="p2LastName">Last Name</label>
+                            <input type="text" id="p2LastName" placeholder="Chen" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="p2Email">Email</label>
+                            <input type="email" id="p2Email" placeholder="michael@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="p2Phone">Phone</label>
+                            <input type="tel" id="p2Phone" placeholder="(801) 555-5678" required>
+                        </div>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="button" class="btn btn-back" onclick="prevStep(2)">← Back</button>
+                        <button type="button" class="btn btn-primary" onclick="nextStep(2)">Continue →</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Financial Information -->
+                <div class="form-section" id="step3">
+                    <h2>💰 Financial Information</h2>
+                    
+                    <h3 style="color: var(--primary); font-size: 1.1rem; margin-bottom: 20px;">Partner 1 Income</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="p1Employer">Employer</label>
+                            <input type="text" id="p1Employer" placeholder="Company name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="p1JobTitle">Job Title</label>
+                            <input type="text" id="p1JobTitle" placeholder="Your position" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="p1Income">Annual Income</label>
+                            <input type="number" id="p1Income" placeholder="52000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="p1YearsEmployed">Years at Current Job</label>
+                            <select id="p1YearsEmployed" required>
+                                <option value="">Select...</option>
+                                <option value="<1">Less than 1 year</option>
+                                <option value="1-2">1-2 years</option>
+                                <option value="2-5">2-5 years</option>
+                                <option value="5+">5+ years</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <hr style="margin: 30px 0; border: none; border-top: 1px solid #e0e0e0;">
+
+                    <h3 style="color: var(--primary); font-size: 1.1rem; margin-bottom: 20px;">Partner 2 Income</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="p2Employer">Employer</label>
+                            <input type="text" id="p2Employer" placeholder="Company name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="p2Income">Annual Income</label>
+                            <input type="number" id="p2Income" placeholder="48000" required>
+                        </div>
+                    </div>
+
+                    <hr style="margin: 30px 0; border: none; border-top: 1px solid #e0e0e0;">
+
+                    <div class="form-group">
+                        <label for="monthlyDebt">Combined Monthly Debt Payments</label>
+                        <input type="number" id="monthlyDebt" placeholder="500" required>
+                        <p class="helper">Include car payments, student loans, credit cards, etc.</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="creditScore">Estimated Credit Score (Primary Borrower)</label>
+                        <select id="creditScore" required>
+                            <option value="">Select range...</option>
+                            <option value="720+">Excellent (720+)</option>
+                            <option value="680-719">Good (680-719)</option>
+                            <option value="640-679">Fair (640-679)</option>
+                            <option value="<640">Below 640</option>
+                        </select>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="button" class="btn btn-back" onclick="prevStep(3)">← Back</button>
+                        <button type="button" class="btn btn-primary" onclick="nextStep(3)">Continue →</button>
+                    </div>
+                </div>
+
+                <!-- Step 4: Guarantors -->
+                <div class="form-section" id="step4">
+                    <h2>👨‍👩‍👧‍👦 Your Guarantors</h2>
+                    <p style="text-align: center; color: #666; margin-bottom: 30px;">
+                        We'll send them an email invitation to complete their portion of the application.
+                    </p>
+
+                    <h3 style="color: var(--primary); font-size: 1.1rem; margin-bottom: 20px;">Guarantor 1</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="g1Name">Full Name</label>
+                            <input type="text" id="g1Name" placeholder="Robert Johnson" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="g1Relationship">Relationship</label>
+                            <select id="g1Relationship" required>
+                                <option value="">Select...</option>
+                                <option value="father">Father</option>
+                                <option value="mother">Mother</option>
+                                <option value="stepfather">Stepfather</option>
+                                <option value="stepmother">Stepmother</option>
+                                <option value="grandparent">Grandparent</option>
+                                <option value="other">Other Family</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="g1Email">Email</label>
+                            <input type="email" id="g1Email" placeholder="robert@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="g1Phone">Phone</label>
+                            <input type="tel" id="g1Phone" placeholder="(801) 555-9999" required>
+                        </div>
+                    </div>
+
+                    <hr style="margin: 30px 0; border: none; border-top: 1px solid #e0e0e0;">
+
+                    <h3 style="color: var(--primary); font-size: 1.1rem; margin-bottom: 20px;">Guarantor 2</h3>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="g2Name">Full Name</label>
+                            <input type="text" id="g2Name" placeholder="Linda Chen" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="g2Relationship">Relationship</label>
+                            <select id="g2Relationship" required>
+                                <option value="">Select...</option>
+                                <option value="father">Father</option>
+                                <option value="mother">Mother</option>
+                                <option value="stepfather">Stepfather</option>
+                                <option value="stepmother">Stepmother</option>
+                                <option value="grandparent">Grandparent</option>
+                                <option value="other">Other Family</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="g2Email">Email</label>
+                            <input type="email" id="g2Email" placeholder="linda@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="g2Phone">Phone</label>
+                            <input type="tel" id="g2Phone" placeholder="(801) 555-8888" required>
+                        </div>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="button" class="btn btn-back" onclick="prevStep(4)">← Back</button>
+                        <button type="button" class="btn btn-primary" onclick="nextStep(4)">Review Application →</button>
+                    </div>
+                </div>
+
+                <!-- Step 5: Review & Submit -->
+                <div class="form-section" id="step5">
+                    <h2>✅ Review Your Application</h2>
+
+                    <div class="summary-card">
+                        <div class="summary-row">
+                            <span>Loan Amount</span>
+                            <span id="summaryLoanAmount">$30,000</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Term</span>
+                            <span>20 years</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Estimated Rate</span>
+                            <span id="summaryRate">10.5% APR</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Estimated Monthly Payment</span>
+                            <span id="summaryPayment">$299/mo</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Origination Fee</span>
+                            <span>$499</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-card" style="background: var(--light);">
+                        <h4 style="margin-bottom: 15px; color: var(--primary);">Applicants</h4>
+                        <div class="summary-row">
+                            <span>Partner 1</span>
+                            <span id="summaryP1">Sarah Johnson</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Partner 2</span>
+                            <span id="summaryP2">Michael Chen</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Combined Income</span>
+                            <span id="summaryIncome">$100,000/year</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-card" style="background: var(--light);">
+                        <h4 style="margin-bottom: 15px; color: var(--primary);">Guarantors</h4>
+                        <div class="summary-row">
+                            <span>Guarantor 1</span>
+                            <span id="summaryG1">Robert Johnson</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Guarantor 2</span>
+                            <span id="summaryG2">Linda Chen</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 30px;">
+                        <label style="display: flex; align-items: flex-start; gap: 10px; cursor: pointer;">
+                            <input type="checkbox" id="agreeTerms" style="margin-top: 4px; width: auto;" required>
+                            <span style="font-weight: normal; color: #666;">
+                                I authorize Perfect Day and its bank partner to verify my information and pull my credit report. 
+                                I understand this is a soft inquiry that won't affect my credit score.
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="button" class="btn btn-back" onclick="prevStep(5)">← Back</button>
+                        <button type="button" class="btn btn-primary" onclick="submitApplication()">Submit Application</button>
+                    </div>
+                </div>
+
+                <!-- Success -->
+                <div class="form-section" id="success">
+                    <div class="success-content">
+                        <div class="success-icon">🎉</div>
+                        <h2>Application Submitted!</h2>
+                        <p>Thank you for applying with Perfect Day.</p>
+                        <div class="application-number">
+                            Application #PD-<span id="appNumber">2026-04-1234</span>
+                        </div>
+                        <p><strong>What happens next:</strong></p>
+                        <p>1. We'll email your guarantors with instructions to complete their portion.</p>
+                        <p>2. Once all information is received, we'll review your application.</p>
+                        <p>3. You'll receive a decision within 2-3 business days.</p>
+                        <p style="margin-top: 30px;">Questions? Call us at <strong>(801) 555-0123</strong></p>
+                        <a href="index.html" class="btn btn-primary" style="margin-top: 30px;">Return Home</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 5;
+
+        function updateProgressBar() {
+            for (let i = 1; i <= totalSteps; i++) {
+                const circle = document.getElementById(`step${i}-circle`);
+                const line = document.getElementById(`line${i}`);
+                
+                if (i < currentStep) {
+                    circle.className = 'step-circle complete';
+                    circle.innerHTML = '✓';
+                    if (line) line.className = 'step-line complete';
+                } else if (i === currentStep) {
+                    circle.className = 'step-circle active';
+                    circle.innerHTML = i;
+                } else {
+                    circle.className = 'step-circle';
+                    circle.innerHTML = i;
+                    if (line) line.className = 'step-line';
+                }
+            }
+        }
+
+        function showStep(step) {
+            document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(`step${step}`).classList.add('active');
+            updateProgressBar();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function nextStep(from) {
+            if (from < totalSteps) {
+                currentStep = from + 1;
+                showStep(currentStep);
+                
+                // Update summary on step 5
+                if (currentStep === 5) {
+                    updateSummary();
+                }
+            }
+        }
+
+        function prevStep(from) {
+            if (from > 1) {
+                currentStep = from - 1;
+                showStep(currentStep);
+            }
+        }
+
+        function updateSummary() {
+            const loanAmount = document.getElementById('loanAmount').value;
+            document.getElementById('summaryLoanAmount').textContent = '$' + parseInt(loanAmount).toLocaleString();
+            
+            const p1First = document.getElementById('p1FirstName').value || 'Partner 1';
+            const p1Last = document.getElementById('p1LastName').value || '';
+            const p2First = document.getElementById('p2FirstName').value || 'Partner 2';
+            const p2Last = document.getElementById('p2LastName').value || '';
+            
+            document.getElementById('summaryP1').textContent = `${p1First} ${p1Last}`;
+            document.getElementById('summaryP2').textContent = `${p2First} ${p2Last}`;
+            
+            const p1Income = parseInt(document.getElementById('p1Income').value) || 0;
+            const p2Income = parseInt(document.getElementById('p2Income').value) || 0;
+            document.getElementById('summaryIncome').textContent = '$' + (p1Income + p2Income).toLocaleString() + '/year';
+            
+            const g1Name = document.getElementById('g1Name').value || 'Guarantor 1';
+            const g2Name = document.getElementById('g2Name').value || 'Guarantor 2';
+            document.getElementById('summaryG1').textContent = g1Name;
+            document.getElementById('summaryG2').textContent = g2Name;
+            
+            // Calculate payment
+            const rates = { '720+': 9.5, '680-719': 10.5, '640-679': 11.5, '<640': 12.5 };
+            const creditScore = document.getElementById('creditScore').value;
+            const rate = rates[creditScore] || 10.5;
+            const monthly = calculatePayment(parseInt(loanAmount), rate, 20);
+            
+            document.getElementById('summaryRate').textContent = rate + '% APR';
+            document.getElementById('summaryPayment').textContent = '$' + monthly + '/mo';
+        }
+
+        function calculatePayment(principal, annualRate, years) {
+            const monthlyRate = annualRate / 100 / 12;
+            const numPayments = years * 12;
+            const payment = principal * (monthlyRate * Math.pow(1 + monthlyRate, numPayments)) 
+                           / (Math.pow(1 + monthlyRate, numPayments) - 1);
+            return Math.round(payment);
+        }
+
+        function submitApplication() {
+            const agreed = document.getElementById('agreeTerms').checked;
+            if (!agreed) {
+                alert('Please agree to the terms to continue.');
+                return;
+            }
+            
+            // Generate application number
+            const appNum = '2026-' + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('appNumber').textContent = appNum;
+            
+            // Show success
+            document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+            document.getElementById('success').classList.add('active');
+            
+            // Update all progress circles to complete
+            for (let i = 1; i <= totalSteps; i++) {
+                const circle = document.getElementById(`step${i}-circle`);
+                const line = document.getElementById(`line${i}`);
+                circle.className = 'step-circle complete';
+                circle.innerHTML = '✓';
+                if (line) line.className = 'step-line complete';
+            }
+        }
+
+        // Set minimum wedding date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('weddingDate').setAttribute('min', today);
+    </script>
+</body>
+</html>

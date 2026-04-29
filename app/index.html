@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfect Day - Wedding Financing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <img src="logo.png" alt="Perfect Day" class="nav-logo">
+                <span>Perfect Day</span>
+            </a>
+            <div class="nav-links">
+                <a href="#how-it-works">How It Works</a>
+                <a href="#calculator">Calculator</a>
+                <a href="#about">About</a>
+                <a href="apply.html" class="btn btn-primary">Apply Now</a>
+            </div>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Your Dream Wedding,<br>Affordable Payments</h1>
+            <p class="hero-subtitle">Financing designed for couples, backed by family, with payments that fit your life.</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-value">Prime + 2%</span>
+                    <span class="stat-label">Interest Rate</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">20 Years</span>
+                    <span class="stat-label">Loan Term</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">$0</span>
+                    <span class="stat-label">Prepayment Penalty</span>
+                </div>
+            </div>
+            <a href="apply.html" class="btn btn-primary btn-large">Check Your Rate →</a>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculator" class="calculator-section">
+        <div class="container">
+            <h2>Quick Rate Calculator</h2>
+            <p class="section-subtitle">See your estimated monthly payment in seconds</p>
+            
+            <div class="calculator-card">
+                <div class="calc-inputs">
+                    <div class="input-group">
+                        <label for="loanAmount">How much do you need?</label>
+                        <div class="range-container">
+                            <input type="range" id="loanAmount" min="10000" max="50000" step="1000" value="30000">
+                            <div class="range-value">$<span id="loanAmountDisplay">30,000</span></div>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="creditScore">Your credit score range</label>
+                        <select id="creditScore">
+                            <option value="excellent">Excellent (720+)</option>
+                            <option value="good" selected>Good (680-719)</option>
+                            <option value="fair">Fair (640-679)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="calc-result">
+                    <p class="result-label">Estimated Monthly Payment</p>
+                    <div class="result-amount">$<span id="monthlyPayment">299</span>/mo</div>
+                    <p class="result-details">20-year term at <span id="aprDisplay">10.5</span>% APR*</p>
+                </div>
+                
+                <a href="apply.html" class="btn btn-primary btn-block">Check Your Rate →</a>
+                
+                <p class="disclaimer">*Rate shown is an estimate. Your actual rate will depend on credit history, income, and guarantor qualifications. Current Prime Rate: 8.5%</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            <p class="section-subtitle">From application to funding in 5 simple steps</p>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon">📱</div>
+                    <h3>1. Apply Online</h3>
+                    <p>Complete our simple 15-minute application with basic information about you and your wedding.</p>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step">
+                    <div class="step-icon">👨‍👩‍👧‍👦</div>
+                    <h3>2. Invite Guarantors</h3>
+                    <p>Invite two family members (typically parents) to support your loan application.</p>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step">
+                    <div class="step-icon">📋</div>
+                    <h3>3. Upload Documents</h3>
+                    <p>Provide pay stubs, ID, and basic financial information through our secure portal.</p>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step">
+                    <div class="step-icon">✅</div>
+                    <h3>4. Get Approved</h3>
+                    <p>Our bank partner reviews your application and provides a decision within days.</p>
+                </div>
+                <div class="step-arrow">→</div>
+                <div class="step">
+                    <div class="step-icon">💒</div>
+                    <h3>5. Plan Your Day</h3>
+                    <p>Funds are deposited to your account so you can book vendors and enjoy the planning.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Family-Backed Security</h3>
+                    <p>Our guarantor model keeps rates low while giving families a structured way to support their children's wedding.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Affordable Payments</h3>
+                    <p>20-year terms mean lower monthly payments that fit your budget as newlyweds, with no penalty to pay off early.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Transparent Terms</h3>
+                    <p>No hidden fees, no surprises. Just honest financing with a $499 origination fee and competitive rates.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Build Your Credit</h3>
+                    <p>Start your marriage building credit together with on-time payments reported to all three bureaus.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <h2>Why Perfect Day?</h2>
+                <p>The average wedding costs $35,000, but most couples don't have that saved. Too many turn to high-interest credit cards or skip the wedding they've always dreamed of.</p>
+                <p>Perfect Day offers a better way: responsible financing with family support, affordable 20-year terms, and rates that don't punish you for being young.</p>
+                <p>We believe every couple deserves their perfect day without starting their marriage buried in high-interest debt.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Start Planning?</h2>
+            <p>Check your rate in minutes with no impact to your credit score.</p>
+            <a href="apply.html" class="btn btn-secondary btn-large">Get Started →</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="logo.png" alt="Perfect Day" class="footer-logo">
+                    <p>Wedding financing made beautiful.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#how-it-works">How It Works</a>
+                    <a href="#calculator">Calculator</a>
+                    <a href="#about">About</a>
+                    <a href="apply.html">Apply</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Perfect Day. All rights reserved.</p>
+                <p class="disclaimer">Perfect Day is a loan origination platform. All loans are subject to credit approval and are issued by our bank partner. NMLS# pending.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="calculator.js"></script>
+</body>
+</html>
